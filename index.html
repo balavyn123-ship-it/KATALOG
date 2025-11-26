@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VclouD - Мода & Техніка</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- НАВБАР -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-wrapper">
+                <div class="logo">✨ VclouD</div>
+                <span class="logo-subtitle">Мода & Техніка</span>
+            </div>
+            <div class="nav-right">
+                <a href="https://t.me/v_clothes" target="_blank" class="nav-btn contact-btn" title="Напишіть нам в Telegram">
+                    💬 Контакти
+                </a>
+                <button class="nav-btn" onclick="openCart()">🛒 Кошик <span id="cartCount" class="badge">0</span></button>
+                <button class="nav-btn admin-btn" onclick="openAdmin()">⚙️ Адмін</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <!-- КАТАЛОГ ТОВАРІВ -->
+        <section id="catalog" class="catalog-section">
+            <!-- ФІЛЬТР КАТЕГОРІЙ -->
+            <div class="filter-section">
+                <h2>Категорії</h2>
+                <div class="category-filters">
+                    <button class="cat-btn active" onclick="filterBy('clothing')">👕 Одяг</button>
+                    <button class="cat-btn" onclick="filterBy('electronics')">📱 Техніка</button>
+                    <button class="cat-btn" onclick="filterBy('cosmetics')">💄 Косметика</button>
+                    <button class="cat-btn" onclick="filterBy('lego')">🧱 LEGO</button>
+                </div>
+            </div>
+
+            <!-- ФІЛЬТРИ ДЛЯ ОДЯГУ -->
+            <div class="filter-section" id="clothingFilters" style="display: none;">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label>Тип одягу:</label>
+                        <select id="clothingTypeFilter" onchange="applyClothingFilters()">
+                            <option value="">Всі типи</option>
+                            <option value="Футболка">👕 Футболка</option>
+                            <option value="Куртка">🧥 Куртка</option>
+                            <option value="Жилет">🦺 Жилет</option>
+                            <option value="Кофта">🧶 Кофта</option>
+                            <option value="Кросівки">👟 Кросівки</option>
+                            <option value="Сумка">👜 Сумка</option>
+                            <option value="Штани">👖 Штани</option>
+                            <option value="Годинник">⏰ Годинник</option>
+                            <option value="Кулон">💎 Кулон</option>
+                            <option value="Черевики">👢 Черевики</option>
+                            <option value="Шльопанці">🩴 Шльопанці</option>
+                            <option value="Ремінь">⚙️ Ремінь</option>
+                            <option value="Рюкзак">🎒 Рюкзак</option>
+                            <option value="Спортивний костюм">🏃 Спортивний костюм</option>
+                            <option value="Класичний костюм">🤵 Класичний костюм</option>
+                            <option value="Сорочка">👔 Сорочка</option>
+                            <option value="Шапка">🧢 Шапка</option>
+                            <option value="Тапки">🏠 Тапки</option>
+                            <option value="Гаманець">💼 Гаманець</option>
+                            <option value="Кепка">⛑️ Кепка</option>
+                            <option value="Окуляри">👓 Окуляри</option>
+                            <option value="Комбінезон">👘 Комбінезон</option>
+                            <option value="Босоніжки">🦴 Босоніжки</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Бренд:</label>
+                        <select id="brandFilter" onchange="applyClothingFilters()">
+                            <option value="">Всі бренди</option>
+                            <option value="Adidas">Adidas</option>
+                            <option value="HUGO">HUGO</option>
+                            <option value="NB">NB (New Balance)</option>
+                            <option value="CK">CK (Calvin Klein)</option>
+                            <option value="MK">MK (Michael Kors)</option>
+                            <option value="Tommy">Tommy (Hilfiger & Jeans)</option>
+                            <option value="TNF">TNF (The North Face)</option>
+                            <option value="PRL">PRL (Polo Ralph Lauren)</option>
+                            <option value="KL">KL (Karl Lagerfeld)</option>
+                            <option value="MarcOPolo">MarcOPolo</option>
+                            <option value="NIKE">NIKE</option>
+                            <option value="ASICS">ASICS</option>
+                            <option value="Lacoste">Lacoste</option>
+                            <option value="Pinko">Pinko</option>
+                            <option value="BOSS">BOSS</option>
+                            <option value="Armani">Armani</option>
+                            <option value="Citizen">Citizen</option>
+                            <option value="Festina">Festina</option>
+                            <option value="Lorus">Lorus</option>
+                            <option value="Casio">Casio</option>
+                            <option value="Fossil">Fossil</option>
+                            <option value="Seiko">Seiko</option>
+                            <option value="Invicta">Invicta</option>
+                            <option value="Swarovski">Swarovski</option>
+                            <option value="Guess">Guess</option>
+                            <option value="Levis">Levis</option>
+                            <option value="Love Moschino">Love Moschino</option>
+                            <option value="JW PEI">JW PEI</option>
+                            <option value="Columbia">Columbia</option>
+                            <option value="Salomon">Salomon</option>
+                            <option value="Reebok">Reebok</option>
+                            <option value="Puma">Puma</option>
+                            <option value="UGG">UGG</option>
+                            <option value="JAKO">JAKO</option>
+                            <option value="Helly Hansen">Helly Hansen</option>
+                            <option value="Fila">Fila</option>
+                            <option value="Tom Tailor">Tom Tailor</option>
+                            <option value="Under Armour">Under Armour</option>
+                            <option value="Jack&Jones">Jack&Jones</option>
+                            <option value="Merrell">Merrell</option>
+                            <option value="Tamaris">Tamaris</option>
+                            <option value="Ralph Lauren">Ralph Lauren</option>
+                            <option value="Gant">Gant</option>
+                            <option value="Valentino">Valentino</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- СІТКА ТОВАРІВ -->
+            <div class="products-container">
+                <div id="products-grid" class="products-grid"></div>
+            </div>
+        </section>
+
+        <!-- АДМІН ПАНЕЛЬ -->
+        <section id="admin-panel" class="admin-panel hidden">
+            <div class="admin-header">
+                <h2>📊 Адміністратор</h2>
+                <button class="back-btn" onclick="goBack()">← Назад до каталогу</button>
+            </div>
+
+            <div class="admin-content">
+                <!-- ІМПОРТ З EXCEL -->
+                <div class="form-section">
+                    <h3>📊 Імпорт товарів з Excel</h3>
+                    <div class="excel-import-info">
+                        <p>Формат CSV: Назва,Категорія,Ціна,Розміри,Опис</p>
+                        <p>Приклад: Футболка,clothing,299,XS;S;M;L,Червона футболка 100% бавовна</p>
+                    </div>
+                    <input type="file" id="csvFile" accept=".csv,.xlsx" class="csv-input">
+                    <button class="import-btn" onclick="importFromCSV()">📥 Імпортувати з CSV</button>
+                </div>
+
+                <!-- ФОРМА ДОДАВАННЯ -->
+                <div class="form-section">
+                    <h3>Додати новий товар</h3>
+                    <form id="addProductForm" class="add-form">
+                        <div class="form-row">
+                            <input type="text" id="pname" placeholder="Назва товару" required>
+                            <select id="pcat" required>
+                                <option value="">Виберіть категорію</option>
+                                <option value="clothing">👕 Одяг</option>
+                                <option value="electronics">📱 Техніка</option>
+                                <option value="cosmetics">💄 Косметика</option>
+                                <option value="lego">🧱 LEGO</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <input type="number" id="pprice" placeholder="Ціна (₴)" required>
+                        </div>
+
+                        <!-- ТІЛЬКИ ДЛЯ ОДЯГУ -->
+                        <div id="adminClothingFields" style="display: none;">
+                            <div class="form-row">
+                                <select id="pclothingType" placeholder="Тип одягу">
+                                    <option value="">Тип одягу</option>
+                                    <option value="Футболка">👕 Футболка</option>
+                                    <option value="Куртка">🧥 Куртка</option>
+                                    <option value="Жилет">🦺 Жилет</option>
+                                    <option value="Кофта">🧶 Кофта</option>
+                                    <option value="Кросівки">👟 Кросівки</option>
+                                    <option value="Сумка">👜 Сумка</option>
+                                    <option value="Штани">👖 Штани</option>
+                                    <option value="Годинник">⏰ Годинник</option>
+                                    <option value="Кулон">💎 Кулон</option>
+                                    <option value="Черевики">👢 Черевики</option>
+                                    <option value="Шльопанці">🩴 Шльопанці</option>
+                                    <option value="Ремінь">⚙️ Ремінь</option>
+                                    <option value="Рюкзак">🎒 Рюкзак</option>
+                                    <option value="Спортивний костюм">🏃 Спортивний костюм</option>
+                                    <option value="Класичний костюм">🤵 Класичний костюм</option>
+                                    <option value="Сорочка">👔 Сорочка</option>
+                                    <option value="Шапка">🧢 Шапка</option>
+                                    <option value="Тапки">🏠 Тапки</option>
+                                    <option value="Гаманець">💼 Гаманець</option>
+                                    <option value="Кепка">⛑️ Кепка</option>
+                                    <option value="Окуляри">👓 Окуляри</option>
+                                    <option value="Комбінезон">👘 Комбінезон</option>
+                                    <option value="Босоніжки">🦴 Босоніжки</option>
+                                </select>
+                                <select id="pbrand">
+                                    <option value="">Бренд</option>
+                                    <option value="Adidas">Adidas</option>
+                                    <option value="HUGO">HUGO</option>
+                                    <option value="NB">NB (New Balance)</option>
+                                    <option value="CK">CK (Calvin Klein)</option>
+                                    <option value="MK">MK (Michael Kors)</option>
+                                    <option value="Tommy">Tommy (Hilfiger & Jeans)</option>
+                                    <option value="TNF">TNF (The North Face)</option>
+                                    <option value="PRL">PRL (Polo Ralph Lauren)</option>
+                                    <option value="KL">KL (Karl Lagerfeld)</option>
+                                    <option value="MarcOPolo">MarcOPolo</option>
+                                    <option value="NIKE">NIKE</option>
+                                    <option value="ASICS">ASICS</option>
+                                    <option value="Lacoste">Lacoste</option>
+                                    <option value="Pinko">Pinko</option>
+                                    <option value="BOSS">BOSS</option>
+                                    <option value="Armani">Armani</option>
+                                    <option value="Citizen">Citizen</option>
+                                    <option value="Festina">Festina</option>
+                                    <option value="Lorus">Lorus</option>
+                                    <option value="Casio">Casio</option>
+                                    <option value="Fossil">Fossil</option>
+                                    <option value="Seiko">Seiko</option>
+                                    <option value="Invicta">Invicta</option>
+                                    <option value="Swarovski">Swarovski</option>
+                                    <option value="Guess">Guess</option>
+                                    <option value="Levis">Levis</option>
+                                    <option value="Love Moschino">Love Moschino</option>
+                                    <option value="JW PEI">JW PEI</option>
+                                    <option value="Columbia">Columbia</option>
+                                    <option value="Salomon">Salomon</option>
+                                    <option value="Reebok">Reebok</option>
+                                    <option value="Puma">Puma</option>
+                                    <option value="UGG">UGG</option>
+                                    <option value="JAKO">JAKO</option>
+                                    <option value="Helly Hansen">Helly Hansen</option>
+                                    <option value="Fila">Fila</option>
+                                    <option value="Tom Tailor">Tom Tailor</option>
+                                    <option value="Under Armour">Under Armour</option>
+                                    <option value="Jack&Jones">Jack&Jones</option>
+                                    <option value="Merrell">Merrell</option>
+                                    <option value="Tamaris">Tamaris</option>
+                                    <option value="Ralph Lauren">Ralph Lauren</option>
+                                    <option value="Gant">Gant</option>
+                                    <option value="Valentino">Valentino</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-section-title">Розміри:</div>
+                        <div id="sizeCheckboxes" class="size-checkboxes-group"></div>
+
+                        <textarea id="pdesc" placeholder="Опис товару" required></textarea>
+
+                        <!-- ЗАВАНТАЖЕННЯ ФОТО -->
+                        <div class="image-upload-section">
+                            <div class="upload-area" id="imgup">
+                                <div class="upload-icon">📸</div>
+                                <p>Натисніть або перетягніть фото</p>
+                                <small>JPG, PNG, WebP</small>
+                                <input type="file" id="imgfile" accept="image/*" style="display: none;">
+                            </div>
+                            <img id="imgprev" class="image-preview" style="display: none;">
+                        </div>
+
+                        <button type="submit" class="submit-btn">✅ Додати товар</button>
+                    </form>
+                </div>
+
+                <!-- СПИСОК ТОВАРІВ -->
+                <div class="products-list-section">
+                    <h3>Товари в каталозі</h3>
+                    <div id="products-list" class="products-list"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- МОДАЛЬНЕ ВІКНО КОШИКА -->
+    <div id="cart-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🛒 Ваш кошик</h2>
+                <button class="close-btn" onclick="closeModal('cart-modal')">✕</button>
+            </div>
+            <div id="cart-items" class="cart-items"></div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНЕ ВІКНО ВХОДУ -->
+    <div id="login-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🔐 Вхід Адміністратора</h2>
+                <button class="close-btn" onclick="closeModal('login-modal')">✕</button>
+            </div>
+            <form id="loginForm" class="login-form">
+                <input type="password" id="psw" placeholder="Введіть пароль" required>
+                <button type="submit">Увійти</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНЕ ВІКНО УСПІХУ ДОДАВАННЯ ТОВАРУ -->
+    <div id="success-modal" class="modal hidden">
+        <div class="modal-content success-modal-content">
+            <div class="success-icon">✅</div>
+            <h2 id="successTitle">Товар успішно додано!</h2>
+            <div id="successDetails" class="success-details"></div>
+            <button class="close-btn" onclick="closeModal('success-modal')">✕</button>
+        </div>
+    </div>
+
+    <!-- СПОВІЩЕННЯ -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
